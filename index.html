@@ -38,169 +38,443 @@
       "name": "ShiftKind",
       "url": "https://getshiftkind.com/",
       "publisher": { "@id": "https://getshiftkind.com/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://getshiftkind.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is ShiftKind free for caregivers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Creating a profile, adding your credentials and picking up shifts costs nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who pays the caregiver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The home does. ShiftKind is a job board: homes hire and pay caregivers directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does \"Verified\" mean on a credential?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means someone at ShiftKind looked at the document. Homes still run the state background check themselves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to download an app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ShiftKind opens from a link on any phone or computer. There is nothing to download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where does ShiftKind work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Washington State, for licensed caregivers and adult family homes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a home hire for a permanent job?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A home can post a live-in or live-out job, and caregivers who want that kind of work can apply."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
-<meta name="theme-color" content="#1d3a6e">
+<meta name="theme-color" content="#f3f6fb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>html.app-mode #welcome { display: none; }</style>
 <style id="welcome-css">
 :root {
-  --emerald: #1d3a6e;
-  --emerald-deep: #142a52;
-  --green: #2f6fb5;
-  --sage: #e2e9f5;
+  --navy: #1d3a6e;
+  --navy-deep: #142a52;
+  --blue: #2f6fb5;
+  --mist: #e2e9f5;
   --ground: #f3f6fb;
   --surface: #ffffff;
   --ink: #14213d;
   --muted: #4d5a73;
   --line: #d3dcec;
-  --coral: #f2b25c;
-  --coral-tint: #fdeed6;
-  --coral-ink: #8a3a1c;
+  --gold: #f2b25c;
+  --gold-tint: #fdeed6;
+  --gold-ink: #8a3a1c;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --display: 'Plus Jakarta Sans', 'Figtree', system-ui, sans-serif;
   --body: 'Figtree', system-ui, sans-serif;
+  --tile: 0 0 0 1px rgba(20, 33, 61, 0.08), 0 1px 1px -0.5px rgba(20, 33, 61, 0.06), 0 3px 3px -1.5px rgba(20, 33, 61, 0.05), 0 6px 6px -3px rgba(20, 33, 61, 0.05), 0 12px 12px -6px rgba(20, 33, 61, 0.05);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.55 var(--body); }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 18px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--emerald); }
-h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; color: var(--emerald); }
-h1 { font-weight: 800; font-size: clamp(40px, 7vw, 76px); line-height: 1.02; }
-h2 { font-weight: 800; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; }
-h3 { font-weight: 700; font-size: 21px; line-height: 1.25; color: var(--ink); letter-spacing: -0.01em; }
+a { color: var(--navy); }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; margin: 0; color: var(--ink); text-wrap: balance; }
+h1 { font-weight: 800; font-size: clamp(40px, 6.4vw, 72px); line-height: 1.04; }
+h2 { font-weight: 800; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.08; }
+h3 { font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; }
 p { margin: 0; }
-.wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-.lead { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 34em; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.lead { font-size: clamp(18px, 1.9vw, 20px); color: var(--muted); max-width: 36em; text-wrap: pretty; }
+::selection { background: #c9d8f0; color: #14213d; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 10px; }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 16px; font: 700 17px var(--body); text-decoration: none; background: var(--emerald); color: #fff; box-shadow: 0 8px 20px rgba(29, 58, 110, 0.24); transition: transform 0.12s, background-color 0.15s; }
-.btn:hover { background: #1f4a85; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 700 17px var(--body); text-decoration: none; color: #fff; background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0)), var(--navy); border: 1.5px solid var(--navy-deep); box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.18), 0 10px 22px -8px rgba(29, 58, 110, 0.5); transition: transform 0.2s var(--ease), background-color 0.2s; }
+.btn:hover { background-color: #24488a; transform: translateY(-1px); }
 .btn:active { transform: translateY(1px); }
-.btn.ghost { background: var(--surface); color: var(--emerald); box-shadow: inset 0 0 0 1.5px var(--emerald); }
-.btn.ghost:hover { background: var(--sage); }
-.btn.on-dark { background: var(--coral); color: var(--ink); box-shadow: none; }
-.btn.on-dark:hover { background: #f6c683; }
-::selection { background: #c9d8f0; color: #14213d; }
-a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+.btn.ghost { background: var(--surface); color: var(--navy); border-color: var(--navy); box-shadow: none; }
+.btn.ghost:hover { background: var(--mist); }
+.btn.gold { background: var(--gold); color: var(--ink); border-color: var(--gold); box-shadow: none; }
+.btn.gold:hover { background: #f6c683; }
+.btn.small { min-height: 44px; padding: 0 18px; font-size: 16px; box-shadow: none; }
 
-/* Header */
-.top { position: sticky; top: 0; z-index: 10; background: rgba(242, 246, 243, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 9px; font: 800 21px var(--display); color: var(--emerald); text-decoration: none; letter-spacing: -0.02em; }
-.top nav { display: flex; gap: 24px; margin-left: auto; }
-.top nav a { font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: none; padding: 12px 0; }
-.top nav a:hover { color: var(--emerald); text-decoration: underline; text-underline-offset: 5px; }
-.top .btn { min-height: 44px; padding: 0 18px; font-size: 16px; border-radius: 12px; box-shadow: none; }
+/* Small label above a section title */
+.tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--ground); border: 1px solid var(--line); font: 600 15px var(--body); color: var(--muted); }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+/* Menu bar */
+.top { position: sticky; top: 12px; z-index: 20; padding: 0 16px; }
+.top .bar { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 22px; min-height: 64px; padding: 0 12px 0 20px; background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border: 1px solid rgba(211, 220, 236, 0.9); border-radius: 999px; box-shadow: 0 10px 30px -18px rgba(20, 33, 61, 0.35); }
+.brand { display: flex; align-items: center; gap: 9px; font: 800 21px var(--display); color: var(--navy); text-decoration: none; letter-spacing: -0.02em; }
+.top nav { display: flex; gap: 4px; margin-left: auto; }
+.top nav a { font-weight: 600; font-size: 16px; color: var(--ink); text-decoration: none; padding: 10px 12px; border-radius: 999px; transition: background-color 0.15s; }
+.top nav a:hover { background: var(--mist); }
+.top .signin { font-weight: 700; font-size: 16px; text-decoration: none; padding: 10px 12px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; color: var(--navy); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { background: var(--mist); }
+.menu div { position: absolute; right: -6px; top: 56px; width: min(280px, 82vw); padding: 10px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 24px 48px -20px rgba(20, 33, 61, 0.4); }
+.menu div a { padding: 13px 14px; border-radius: 14px; font-weight: 600; text-decoration: none; color: var(--ink); }
+.menu div a:hover { background: var(--ground); }
 
 /* Hero */
-.hero { background: var(--sage); border-radius: 0 0 44px 44px; overflow: hidden; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px; align-items: end; padding-top: 72px; }
-.hero-text { display: flex; flex-direction: column; gap: 22px; padding-bottom: 64px; }
-.eyebrow { font-weight: 700; font-size: 16px; color: var(--green); margin-bottom: -10px; }
+.hero { position: relative; margin-top: -76px; padding: 150px 0 0; text-align: center; overflow: hidden; background: radial-gradient(ellipse 80% 46% at 50% 108%, rgba(47, 111, 181, 0.34) 0%, rgba(47, 111, 181, 0.14) 42%, transparent 70%), radial-gradient(ellipse 34% 22% at 78% 96%, rgba(242, 178, 92, 0.3), transparent 70%), linear-gradient(180deg, var(--ground), var(--surface) 46%); }
+.hero .wrap { display: flex; flex-direction: column; align-items: center; }
+.hero .tag { align-self: center; background: var(--surface); }
+.hero h1 { margin-top: 26px; max-width: 13ch; }
+.hero .lead { margin-top: 20px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.hero-note { font-size: 16px; color: var(--muted); }
-.people { width: 100%; max-width: 460px; height: auto; margin-top: 6px; border-radius: 24px; box-shadow: 0 18px 40px rgba(12, 24, 48, 0.16); }
-.phone { justify-self: center; width: min(320px, 100%); border: 10px solid var(--ink); border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; background: var(--ground); box-shadow: 0 30px 60px rgba(10, 55, 45, 0.25); }
+.hero .hero-actions { margin-top: 30px; justify-content: center; }
+.hero-note { margin-top: 16px; font-size: 16px; color: var(--muted); }
+.rise { animation: rise 0.7s var(--ease) both; }
+.rise.d1 { animation-delay: 0.08s; } .rise.d2 { animation-delay: 0.16s; } .rise.d3 { animation-delay: 0.24s; } .rise.d4 { animation-delay: 0.32s; }
+.stage { animation: rise 1s var(--ease) 0.4s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.stage { width: 100%; max-width: 1040px; margin-top: 56px; padding: 40px 40px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 40px; align-items: end; text-align: left; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 36px 36px 0 0; box-shadow: 0 40px 100px rgba(29, 58, 110, 0.16); }
+.stage-cards { display: flex; flex-direction: column; gap: 14px; padding-bottom: 40px; }
+.mini { display: flex; align-items: center; gap: 14px; padding: 16px; background: var(--surface); border: 1px solid #e6ecf6; border-radius: 20px; box-shadow: 0 1px 2px rgba(20, 33, 61, 0.05); transition: transform 0.25s var(--ease), box-shadow 0.25s; }
+.mini:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -16px rgba(20, 33, 61, 0.35); }
+.mini .icon { flex-shrink: 0; }
+.mini b { display: block; font: 700 18px var(--display); letter-spacing: -0.01em; }
+.mini small { display: block; font-size: 15px; color: var(--muted); }
+.mini .chip { margin-left: auto; }
+.chip { flex-shrink: 0; padding: 5px 11px; border-radius: 999px; font: 700 14px var(--body); background: #dcf5e6; color: #14613a; }
+.chip.gold { background: var(--gold-tint); color: var(--gold-ink); }
+.stage-photo { position: relative; border-radius: 22px; overflow: hidden; }
+.stage-photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 22%; }
+.stage-note { font-size: 14px; color: var(--muted); }
+.phone { justify-self: center; width: min(320px, 100%); max-height: 520px; border: 9px solid var(--ink); border-bottom: 0; border-radius: 40px 40px 0 0; overflow: hidden; background: var(--ground); box-shadow: 0 30px 60px -20px rgba(20, 33, 61, 0.45); }
+.icon { width: 48px; height: 48px; border-radius: 14px; background: var(--surface); color: var(--navy); display: flex; align-items: center; justify-content: center; box-shadow: var(--tile); }
+.icon.gold { color: #b46a12; }
+
+/* Facts under the hero */
+.facts { border-block: 1px solid var(--line); background: var(--surface); }
+.facts ul { list-style: none; margin: 0; padding: 22px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 28px; }
+.facts li { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+.facts svg { flex-shrink: 0; color: var(--blue); }
 
 /* Sections */
-section { padding: 88px 0; }
-.section-head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+section { padding: 104px 0; }
+.section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; max-width: 780px; }
 
 /* How it works */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: step; }
-.steps li { counter-increment: step; background: var(--surface); border: 1.5px solid var(--line); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
-.steps li::before { content: counter(step); width: 44px; height: 44px; border-radius: 14px; background: var(--coral-tint); color: var(--coral-ink); font: 800 20px var(--display); display: flex; align-items: center; justify-content: center; }
-.steps p { color: var(--muted); font-size: 17px; }
+.how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.how-steps { display: flex; flex-direction: column; padding-right: 44px; border-right: 1px solid var(--line); }
+.step { display: flex; gap: 20px; width: 100%; padding: 18px 16px; text-align: left; font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 22px; cursor: pointer; transition: background-color 0.25s, border-color 0.25s; }
+.step + .step { margin-top: 6px; }
+.step:hover { background: var(--ground); }
+.step.on { background: var(--surface); border-color: var(--line); box-shadow: 0 16px 30px -24px rgba(20, 33, 61, 0.5); }
+.step-num { position: relative; flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ground); font: 700 19px var(--display); color: #5d6a82; }
+.step.on .step-num { background: none; color: var(--navy); }
+.step.on .step-num::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, #ffffff, var(--gold)); animation: spin 2.4s linear infinite; }
+.step.on .step-num::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--surface); }
+.step-num span { position: relative; z-index: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.step-text { display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.step-text strong { font: 700 20px/1.25 var(--display); letter-spacing: -0.01em; }
+.step-text span { font-size: 17px; color: #5d6a82; transition: color 0.25s; }
+.step.on .step-text span { color: var(--muted); }
+.how-view { position: sticky; top: 100px; padding-left: 44px; display: flex; flex-direction: column; gap: 22px; }
+.frame { position: relative; padding: 44px 44px 0; border-radius: 32px; overflow: hidden; background: radial-gradient(ellipse 60% 40% at 86% 4%, rgba(242, 178, 92, 0.3), transparent 70%), var(--mist); border: 1px solid var(--line); }
+.screen { position: relative; width: min(340px, 100%); margin: 0 auto; aspect-ratio: 585 / 800; border: 9px solid var(--ink); border-bottom: 0; border-radius: 38px 38px 0 0; overflow: hidden; background: var(--ground); box-shadow: 0 30px 60px -24px rgba(20, 33, 61, 0.5); }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transform: translateY(14px) scale(0.985); transition: opacity 0.4s ease, transform 0.5s var(--ease); }
+.screen img.on { opacity: 1; transform: none; }
+.how-note { padding-left: 16px; border-left: 3px solid var(--gold); }
+.how-note strong { display: block; font: 700 18px var(--display); }
+.how-note span { font-size: 16px; color: var(--muted); }
 
-/* Two audiences */
-.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-.panel { border-radius: 32px; padding: 40px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 90px; }
-.panel.light { background: var(--surface); border: 1.5px solid var(--line); }
-.panel.dark { background: var(--emerald); color: #e6edf8; }
-.panel.dark h2, .panel.dark h3 { color: #fff; }
-.panel h2 { font-size: clamp(26px, 3.2vw, 36px); }
-.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.ticks li { position: relative; padding-left: 34px; }
-.ticks li::before { content: ''; position: absolute; left: 6px; top: 6px; width: 8px; height: 15px; border: solid var(--green); border-width: 0 3px 3px 0; transform: rotate(45deg); }
-.panel.dark .ticks li::before { border-color: var(--coral); }
-.ticks strong { display: block; font-weight: 700; }
-.panel .btn { align-self: flex-start; margin-top: auto; }
+/* Card grids */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.bento-col { display: flex; flex-direction: column; gap: 14px; }
+.card { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding: 32px; border-radius: 26px; background: var(--ground); border: 1px solid transparent; transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease); }
+.card:hover { border-color: var(--line); box-shadow: 0 18px 30px -22px rgba(20, 33, 61, 0.4); transform: translateY(-2px); }
+.card div { display: flex; flex-direction: column; gap: 8px; }
+.card p { font-size: 17px; color: var(--muted); }
+.card.tall { justify-content: space-between; color: #dbe5f3; background: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(47, 111, 181, 0.55), transparent 70%), var(--navy); }
+.card.tall .icon { background: rgba(255, 255, 255, 0.1); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.card.tall > div { gap: 14px; }
+.card.tall h3 { color: #fff; font-size: 28px; line-height: 1.12; }
+.card.tall p { color: #d5def0; }
+.card.tall .hero-actions { flex-direction: row; padding-top: 10px; }
+.card.tall .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); }
+.card.tall .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* For homes */
+.homes { background: var(--navy-deep); color: #dbe5f3; border-radius: 44px; padding: 80px 0; scroll-margin-top: 90px; background-image: radial-gradient(ellipse 50% 60% at 100% 0%, rgba(47, 111, 181, 0.5), transparent 70%); }
+.homes h2, .homes h3 { color: #fff; }
+.homes .lead { color: #c3d1e8; }
+.homes .tag { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.16); color: #dbe5f3; }
+.homes .section-head { margin-bottom: 40px; }
+.home-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.homes .card { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); gap: 22px; }
+.homes .card:hover { border-color: rgba(255, 255, 255, 0.28); box-shadow: none; }
+.homes .card p { color: #c3d1e8; }
+.homes .icon { background: rgba(255, 255, 255, 0.1); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.homes-foot { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.homes-foot p { color: #c3d1e8; font-size: 17px; }
 
 /* Training */
-.training { background: var(--emerald-deep); color: #dbe5f3; border-radius: 44px; padding: 72px 0; scroll-margin-top: 80px; }
-.training h2, .training h3 { color: #fff; }
+.training { background: var(--ground); border: 1px solid var(--line); border-radius: 44px; padding: 72px 0; scroll-margin-top: 90px; }
 .training .wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
-.big { font: 800 clamp(120px, 20vw, 240px)/0.85 var(--display); color: var(--coral); letter-spacing: -0.06em; }
-.big-label { font: 700 22px var(--display); color: #fff; margin-top: 10px; }
+.big { font: 800 clamp(120px, 20vw, 240px)/0.85 var(--display); color: var(--navy); letter-spacing: -0.06em; }
+.big-label { font: 700 22px var(--display); margin-top: 14px; max-width: 16ch; }
 .training-text { display: flex; flex-direction: column; gap: 22px; }
-.soon { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: var(--coral); color: var(--ink); font-weight: 700; font-size: 15px; }
+.training-text p { color: var(--muted); }
+.soon { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: var(--gold); color: var(--ink); font-weight: 700; font-size: 15px; }
 .hours { margin: 0; display: flex; gap: 6px; height: 22px; }
 .hours span { border-radius: 8px; }
-.h-a { flex: 5; background: #f2b25c; }
-.h-b { flex: 38; background: #8fb4e0; }
-.h-c { flex: 16; background: #f3d27a; }
-.h-d { flex: 16; background: #b9c8f2; }
+.h-a { flex: 5; background: #f2b25c; } .h-b { flex: 38; background: #2f6fb5; } .h-c { flex: 16; background: #1d3a6e; } .h-d { flex: 16; background: #9db8dc; }
 .legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
-.legend li { display: flex; gap: 10px; align-items: baseline; font-size: 17px; }
+.legend li { display: flex; gap: 10px; align-items: baseline; font-size: 17px; color: var(--muted); }
 .legend i { width: 14px; height: 14px; border-radius: 5px; flex-shrink: 0; transform: translateY(1px); }
-.legend b { color: #fff; }
-.fine { font-size: 15px; color: #a8bbd8; }
-
-/* App */
-.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.shot { display: flex; flex-direction: column; gap: 16px; }
-.shot img { border: 8px solid var(--ink); border-radius: 34px; box-shadow: 0 18px 40px rgba(10, 55, 45, 0.16); }
-.shot p { color: var(--muted); font-size: 17px; }
+.legend b { color: var(--ink); }
+.training-text .fine { font-size: 15px; }
 
 /* Trust */
-.trust { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 56px; align-items: stretch; }
-.trust > div { padding: 28px 0; display: flex; flex-direction: column; gap: 10px; border-top: 1.5px solid var(--line); }
-.trust > div:nth-child(2) { border-top: none; padding-top: 6px; }
-.trust > div:first-child { grid-row: span 2; border-top: none; justify-content: flex-end; min-height: 340px; padding: 40px; border-radius: 32px; background: #1d3a6e; color: #ffffff; box-shadow: 0 24px 48px -24px rgba(29, 58, 110, 0.55); }
-.trust > div:first-child h3 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; color: #ffffff; max-width: 14ch; }
-.trust > div:first-child p { color: #d5def0; max-width: 40ch; }
-.trust > div:first-child .icon { background: rgba(255, 255, 255, 0.12); color: #f2b25c; margin-bottom: auto; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
-.trust p { color: var(--muted); font-size: 17px; }
-.icon { width: 48px; height: 48px; border-radius: 16px; background: var(--sage); color: var(--emerald); display: flex; align-items: center; justify-content: center; }
+.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
-/* Price + close */
-.price { background: var(--coral-tint); border-radius: 32px; padding: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.price h3 { font-size: 26px; color: var(--emerald); }
-.price p { color: var(--ink); }
-.close { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-.close .hero-actions { justify-content: center; }
+/* Price */
+.price { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.plan { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 40px; border-radius: 30px; background: var(--surface); border: 1px solid var(--line); }
+.plan.for-homes { background: var(--gold-tint); border-color: #f4d9ae; }
+.plan .who { font-weight: 700; color: var(--muted); }
+.plan .amount { font: 800 clamp(44px, 5vw, 60px)/1 var(--display); letter-spacing: -0.04em; color: var(--navy); font-variant-numeric: tabular-nums; }
+.plan p { color: var(--ink); }
+.plan .btn { margin-top: auto; }
+.plan .spacer { flex: 1; min-height: 6px; }
 
-footer a { color: inherit; }
-footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: 16px; color: var(--muted); }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 40px; justify-content: space-between; }
-footer p { max-width: 46em; }
+/* Questions */
+.faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.faq .section-head { margin: 0; position: sticky; top: 110px; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 4px; cursor: pointer; font: 700 19px/1.3 var(--display); letter-spacing: -0.01em; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary svg { flex-shrink: 0; color: var(--navy); transition: transform 0.3s var(--ease); }
+.faq-list details[open] summary svg { transform: rotate(45deg); }
+.faq-list p { padding: 0 4px 24px; color: var(--muted); max-width: 60ch; }
 
-@media (max-width: 900px) {
+/* Closing band */
+.close { position: relative; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 84px 24px; border-radius: 44px; color: #dbe5f3; background: radial-gradient(ellipse 60% 70% at 50% 120%, rgba(242, 178, 92, 0.42), transparent 70%), var(--navy); }
+.close h2 { color: #fff; max-width: 16ch; }
+.close .lead { color: #d5def0; }
+.close .hero-actions { justify-content: center; margin-top: 6px; }
+.close .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.close .btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+
+footer { padding: 64px 0 40px; font-size: 16px; color: var(--muted); }
+footer a { color: inherit; text-decoration: none; }
+footer a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+.foot { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 36px; }
+.foot h3 { font: 700 15px var(--body); color: var(--ink); letter-spacing: 0; margin-bottom: 12px; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.foot .about { display: flex; flex-direction: column; gap: 14px; max-width: 34em; }
+.foot-end { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; }
+
+/* ---------- Motion ---------- */
+
+/* Opening curtain: a navy panel that swipes up off the page. */
+.curtain { display: none; }
+html.mo .curtain { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: var(--navy); pointer-events: none; animation: curtain 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.45s forwards; }
+html.mo .curtain svg { animation: pop 0.5s var(--ease) both; }
+@keyframes curtain { to { transform: translateY(-101%); border-radius: 0 0 50% 50% / 0 0 12% 12%; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+
+/* Headline lines slide up from behind a mask. */
+h1 .line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+h1 .line > span { display: inline-block; }
+h1 .navy { color: var(--navy); }
+html.mo h1 .line > span { animation: lineup 0.95s var(--ease) 0.95s both; }
+html.mo h1 .line + .line > span { animation-delay: 1.07s; }
+@keyframes lineup { from { transform: translateY(112%) rotate(3deg); } to { transform: none; } }
+html.mo .rise { animation-delay: 1.15s; }
+html.mo .rise.d2 { animation-delay: 1.25s; } html.mo .rise.d3 { animation-delay: 1.35s; } html.mo .rise.d4 { animation-delay: 1.45s; }
+html.mo .hero .tag.rise { animation-delay: 0.9s; }
+html.mo .stage { animation: stage 1.1s var(--ease) 1.35s both; }
+@keyframes stage { from { opacity: 0; transform: translateY(90px) scale(0.96); } to { opacity: 1; transform: none; } }
+/* The cards in the hero arrive one after another, like notifications. */
+html.mo .stage .mini, html.mo .stage-photo { animation: slidein 0.8s var(--ease) both; }
+html.mo .stage-photo { animation-delay: 1.75s; }
+html.mo .stage .mini:nth-of-type(2) { animation-delay: 1.95s; } html.mo .stage .mini:nth-of-type(3) { animation-delay: 2.1s; } html.mo .stage .mini:nth-of-type(4) { animation-delay: 2.25s; }
+@keyframes slidein { from { opacity: 0; transform: translateX(-46px); } to { opacity: 1; transform: none; } }
+html.mo .stage .chip { animation: stamp 0.5s var(--ease) 2.75s both; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
+html.mo .phone { transform: translateY(calc((1 - var(--s, 0)) * 54px)); will-change: transform; }
+
+/* A sentence that lights up word by word as it is scrolled. */
+.say { padding: 120px 0 40px; }
+.say-text { font: 800 clamp(34px, 5.6vw, 76px)/1.06 var(--display); letter-spacing: -0.035em; color: var(--navy); max-width: 16ch; text-wrap: balance; }
+.say-text span { transition: opacity 0.25s linear; }
+
+/* Steps you swipe through. */
+.how-sec { padding-top: 64px; }
+.flow { position: relative; }
+.flow-track { list-style: none; margin: 0; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px calc(50% - min(180px, 39vw)) 26px; scrollbar-width: none; cursor: grab; -webkit-overflow-scrolling: touch; }
+.flow-track::-webkit-scrollbar { display: none; }
+.flow-track.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.flow-track:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: 24px; }
+.flow-card { flex: 0 0 min(360px, 78vw); scroll-snap-align: center; display: flex; flex-direction: column; gap: 22px; transform: scale(calc(1 - 0.16 * var(--d, 0))); transform-origin: center 40%; will-change: transform; }
+.flow-card .frame { padding: 30px 30px 0; opacity: calc(1 - 0.55 * var(--d, 0)); }
+.flow-card .screen { width: 100%; }
+.flow-card .screen img { opacity: 1; transform: none; pointer-events: none; }
+.flow-text { display: flex; gap: 16px; align-items: flex-start; padding: 0 6px; }
+.flow-text .step-num { width: 44px; height: 44px; background: var(--gold-tint); color: var(--gold-ink); }
+.flow-text div { display: flex; flex-direction: column; gap: 6px; }
+.flow-text p { font-size: 17px; color: var(--muted); }
+.flow-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
+.flow-arrow { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--navy); border: 1.5px solid var(--line); cursor: pointer; transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease); }
+.flow-arrow:hover { border-color: var(--navy); background: var(--mist); }
+.flow-arrow:active { transform: scale(0.92); }
+.flow-arrow:disabled { opacity: 0.35; cursor: default; }
+.flow-dots { display: flex; }
+.flow-dots button { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; padding: 0; cursor: pointer; }
+.flow-dots i { width: 10px; height: 10px; border-radius: 999px; background: #b9c5da; transition: width 0.4s var(--ease), background-color 0.3s; }
+.flow-dots [aria-current="true"] i { width: 34px; background: var(--navy); }
+.flow-note { margin-top: 14px; text-align: center; font-size: 15px; color: var(--muted); }
+
+/* A moving strip of the kinds of work. */
+.band { overflow: hidden; padding: 26px 0; margin-bottom: 104px; border-block: 1px solid var(--line); }
+.band-row { display: flex; width: max-content; }
+.band-row > div { display: flex; align-items: center; gap: 36px; padding-right: 36px; }
+html.mo .band-row { animation: band 34s linear infinite; }
+.band:hover .band-row { animation-play-state: paused; }
+@keyframes band { to { transform: translateX(-50%); } }
+.band span { font: 800 clamp(40px, 6vw, 84px)/1 var(--display); letter-spacing: -0.04em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px var(--navy); }
+.band span.fill { color: var(--navy); -webkit-text-stroke: 0; }
+.band svg { flex-shrink: 0; }
+
+/* The homes panel grows to the full width of the page as it arrives. */
+.homes { border-radius: 0; clip-path: inset(0 calc((1 - var(--g, 1)) * 7vw) round calc((1 - var(--g, 1)) * 60px)); }
+
+/* Things that swipe in when scrolled to. Set by the script, so the page reads fine without it. */
+html.mo [data-rv] { transition: opacity 0.8s var(--ease), transform 0.9s var(--ease), clip-path 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+html.mo [data-rv="up"] { opacity: 0; transform: translateY(34px); }
+html.mo [data-rv="wipe"] { opacity: 0; transform: translateY(44px); clip-path: inset(0 0 100% 0 round 26px); }
+html.mo [data-rv="left"] { opacity: 0; transform: translateX(-70px) rotate(-1.5deg); }
+html.mo [data-rv="right"] { opacity: 0; transform: translateX(70px) rotate(1.5deg); }
+html.mo [data-rv="circle"] { clip-path: circle(0% at 50% 100%); transition: clip-path 1.3s var(--ease); }
+html.mo [data-rv].in { opacity: 1; transform: none; }
+html.mo [data-rv="wipe"].in { clip-path: inset(0 0 0 0 round 26px); }
+html.mo [data-rv="circle"].in { clip-path: circle(150% at 50% 100%); }
+
+/* The training bar fills in, part by part. */
+html.mo .hours span { transform: scaleX(0); transform-origin: left; transition: transform 0.9s var(--ease); }
+html.mo .training.in .hours span { transform: none; }
+html.mo .training.in .h-b { transition-delay: 0.15s; } html.mo .training.in .h-c { transition-delay: 0.5s; } html.mo .training.in .h-d { transition-delay: 0.75s; }
+.big { font-variant-numeric: tabular-nums; }
+
+/* Outline buttons fill from the point the pointer enters. */
+.btn.ghost { position: relative; overflow: hidden; isolation: isolate; transition: color 0.3s, transform 0.2s var(--ease); }
+.btn.ghost::before { content: ''; position: absolute; z-index: -1; left: var(--bx, 50%); top: var(--by, 50%); width: 12px; height: 12px; border-radius: 50%; background: var(--navy); transform: translate(-50%, -50%) scale(0); transition: transform 0.55s var(--ease); }
+.btn.ghost:hover { background: var(--surface); color: #fff; }
+.btn.ghost:hover::before { transform: translate(-50%, -50%) scale(60); }
+.card.tall .btn.ghost::before, .close .btn.ghost::before { background: #fff; }
+.card.tall .btn.ghost:hover, .close .btn.ghost:hover { background: transparent; color: var(--navy); }
+
+@media (max-width: 960px) {
+  .say { padding: 76px 0 20px; }
+  .how-sec { padding-top: 44px; }
+  .band { margin-bottom: 68px; padding: 18px 0; }
+  .band-row > div { gap: 22px; padding-right: 22px; }
+  .band svg { width: 24px; height: 24px; }
+  .flow-track { gap: 16px; }
+  .flow-card .frame { padding: 22px 22px 0; }
+  html.mo .phone { transform: translateY(calc((1 - var(--s, 0)) * 30px)); }
+}
+
+@media (max-width: 960px) {
   body { font-size: 17px; }
-  .top nav { display: none; }
+  .top nav, .top .signin { display: none; }
+  .menu { display: block; }
+  .top .bar { gap: 8px; padding-left: 16px; }
   .top .btn { margin-left: auto; }
-  .hero .wrap { grid-template-columns: 1fr; padding-top: 48px; gap: 8px; }
-  .hero-text { padding-bottom: 28px; }
-  section { padding: 60px 0; }
-  .steps, .duo, .shots, .trust, .price { grid-template-columns: 1fr; }
-  .trust > div:first-child { min-height: 0; padding: 28px 24px; margin-bottom: 8px; }
-  .trust > div:nth-child(2) { padding-top: 22px; }
-  .steps { gap: 12px; }
-  .panel { padding: 28px 24px; border-radius: 26px; }
-  .training { border-radius: 32px; padding: 52px 0; }
+  .hero { padding-top: 124px; }
+  .stage { grid-template-columns: 1fr; padding: 22px 22px 0; gap: 26px; border-radius: 28px 28px 0 0; margin-top: 44px; }
+  .stage-cards { padding-bottom: 0; }
+  .phone { max-height: 380px; }
+  .facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  section { padding: 68px 0; }
+  .section-head { margin-bottom: 34px; }
+  .how, .bento, .home-grid, .trust, .price, .faq { grid-template-columns: 1fr; }
+  .how-steps { padding-right: 0; border-right: 0; }
+  .how-view { position: static; padding-left: 0; order: -1; margin-bottom: 22px; scroll-margin-top: 92px; }
+  .frame { padding: 26px 26px 0; }
+  .screen { width: min(300px, 100%); aspect-ratio: 585 / 640; }
+  .bento .tall { order: -1; gap: 26px; }
+  .card { padding: 24px; gap: 18px; flex-direction: row; }
+  .card.tall { flex-direction: column; }
+  .hero .tag { border-radius: 18px; text-align: left; }
+  .training, .close { border-radius: 30px; }
+  .homes { padding: 56px 0; }
+  .training { padding: 52px 0; }
   .training .wrap { grid-template-columns: 1fr; gap: 28px; }
   .legend { grid-template-columns: 1fr; }
-  .shot { max-width: 340px; margin: 0 auto; }
-  .price { padding: 28px 24px; }
+  .plan { padding: 28px 24px; }
+  .faq { gap: 26px; }
+  .faq .section-head { position: static; }
+  .close { padding: 60px 22px; }
+  .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot .about { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .facts ul { grid-template-columns: 1fr; padding: 18px 0; gap: 12px; }
+  .hero .hero-actions .btn, .close .btn { flex: 1 1 100%; }
+  .mini { padding: 13px; gap: 12px; }
+  .mini b { font-size: 17px; }
+  .step { gap: 14px; padding: 16px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 <script>
@@ -218,44 +492,222 @@ footer p { max-width: 46em; }
       document.title = 'ShiftKind';
       document.querySelector('meta[name="theme-color"]').content = '#e2e9f5';
     }
+    else if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      document.documentElement.classList.add('mo');
+    }
   } catch (e) {}
 </script>
 </head>
 <body>
 <div id="welcome">
+<div class="curtain" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="#ffffff"/><path d="M12 18s-3.6-2.2-3.6-5a2 2 0 0 1 3.6-1.3A2 2 0 0 1 15.6 13c0 2.8-3.6 5-3.6 5z" fill="#f2b25c"/></svg></div>
 <header class="top">
-  <div class="wrap">
+  <div class="bar">
     <a class="brand" href="#top">
       <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="#1d3a6e"/><path d="M12 18s-3.6-2.2-3.6-5a2 2 0 0 1 3.6-1.3A2 2 0 0 1 15.6 13c0 2.8-3.6 5-3.6 5z" fill="#f2b25c"/></svg>
       ShiftKind
     </a>
     <nav aria-label="Sections">
       <a href="/shifts/">Open shifts</a>
+      <a href="#app">How it works</a>
       <a href="#caregivers">For caregivers</a>
       <a href="#homes">For homes</a>
       <a href="#training">Training</a>
-      <a href="#app">The app</a>
     </nav>
-    <a class="btn" href="/?signin">Sign in</a>
+    <a class="signin" href="/?signin">Sign in</a>
+    <a class="btn small" href="/?join">Get started</a>
+    <details class="menu">
+      <summary aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div>
+        <a href="/shifts/">Open shifts</a>
+        <a href="#app">How it works</a>
+        <a href="#caregivers">For caregivers</a>
+        <a href="#homes">For homes</a>
+        <a href="#training">Training</a>
+        <a href="#questions">Questions</a>
+        <a href="/?signin">Sign in</a>
+      </div>
+    </details>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <div class="hero-text">
-        <p class="eyebrow">Caregiver shifts at adult family homes in Washington</p>
-        <h1>Care work, on your schedule</h1>
-        <p class="lead">ShiftKind connects licensed caregivers with adult family homes in Washington State. Pick up shifts that fit your free time, or fill one with someone whose credentials have been checked.</p>
-        <div class="hero-actions">
-          <a class="btn" href="/?join">Find shifts</a>
-          <a class="btn ghost" href="/?join">Fill a shift</a>
-        </div>
-        <p class="hero-note">Free for caregivers. Homes start with 14 days free.</p>
-        <img class="people" src="/people.jpg" width="928" height="620" alt="Two caregivers in scrubs, smiling, arms folded">
+      <p class="tag rise"><i></i>Caregiver shifts at adult family homes in Washington</p>
+      <h1><span class="line"><span>Care work, on</span></span> <span class="line"><span class="navy">your schedule</span></span></h1>
+      <p class="lead rise d2">ShiftKind connects licensed caregivers with adult family homes in Washington State. Pick up shifts that fit your free time, or fill one with someone whose credentials have been checked.</p>
+      <div class="hero-actions rise d3">
+        <a class="btn" href="/?join">Find shifts</a>
+        <a class="btn ghost" href="/?join">Fill a shift</a>
       </div>
-      <div class="phone">
-        <img src="/welcome/app-shifts.jpg" width="585" height="1170" alt="The ShiftKind app showing open shifts with pay">
+      <p class="hero-note rise d4">Free for caregivers. Homes start with 14 days free.</p>
+
+      <div class="stage">
+        <div class="stage-cards">
+          <div class="stage-photo"><img src="/people.jpg" width="928" height="620" alt="Two caregivers in scrubs, smiling, arms folded"></div>
+          <div class="mini">
+            <span class="icon gold"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <span><b>You would earn $280.00</b><small>Saturday night, 7pm to 7am</small></span>
+          </div>
+          <div class="mini">
+            <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span><b>HCA or CNA credential</b><small>Checked by a person</small></span>
+            <span class="chip">Verified</span>
+          </div>
+          <div class="mini">
+            <span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/></svg></span>
+            <span><b>A home offered you a shift</b><small>You decide whether to take it</small></span>
+          </div>
+          <p class="stage-note">Examples of what you see in the app.</p>
+        </div>
+        <div class="phone">
+          <img src="/welcome/app-shifts.jpg" width="585" height="1086" alt="The ShiftKind app showing open shifts with pay">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="wrap">
+      <ul>
+        <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free for caregivers</li>
+        <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>14 days free for homes</li>
+        <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Credentials checked by a person</li>
+        <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nothing to download</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="say" aria-label="Why ShiftKind exists">
+    <div class="wrap">
+      <p class="say-text" id="say">A home that is short for Saturday night should not have to phone around.</p>
+    </div>
+  </section>
+
+  <section id="app" class="how-sec" style="scroll-margin-top:70px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag"><i></i>How it works</p>
+        <h2>From an open shift to a covered one</h2>
+        <p class="lead">Swipe through the four steps. The app opens from a link on any phone or computer.</p>
+      </div>
+    </div>
+    <div class="flow">
+      <ol class="flow-track" id="flow" tabindex="0" aria-label="The four steps, swipe sideways">
+        <li class="flow-card">
+          <div class="frame"><div class="screen"><img src="/welcome/app-post.jpg" width="585" height="1170" loading="lazy" draggable="false" alt="A home's Shifts screen with a Post a new shift button and an open shift with applicants"></div></div>
+          <div class="flow-text"><span class="step-num">1</span><div><h3>A home posts the shift</h3><p>Date, hours, pay per hour or per shift, and the credentials the caregiver needs.</p></div></div>
+        </li>
+        <li class="flow-card">
+          <div class="frame"><div class="screen"><img src="/welcome/app-free-time.jpg" width="585" height="1170" loading="lazy" draggable="false" alt="Free time screen where a caregiver marks each day and night of the week"></div></div>
+          <div class="flow-text"><span class="step-num">2</span><div><h3>Caregivers who are free see it</h3><p>Each caregiver marks the days and nights they can work. Shifts that fit are labelled for them.</p></div></div>
+        </li>
+        <li class="flow-card">
+          <div class="frame"><div class="screen"><img src="/welcome/app-who-free.jpg" width="585" height="1170" loading="lazy" draggable="false" alt="Who is free screen where a home picks dates and searches for caregivers"></div></div>
+          <div class="flow-text"><span class="step-num">3</span><div><h3>They apply, or the home offers</h3><p>The home sees each person's credentials and recommendations, accepts someone, and both sides can message.</p></div></div>
+        </li>
+        <li class="flow-card">
+          <div class="frame"><div class="screen"><img src="/welcome/app-recs.jpg" width="585" height="800" loading="lazy" draggable="false" alt="A written recommendation from a home, with buttons to show it on the profile or keep it private"></div></div>
+          <div class="flow-text"><span class="step-num">4</span><div><h3>Ask for a recommendation</h3><p>After the shift, either side can ask the other for a few written sentences, and chooses whether to show them.</p></div></div>
+        </li>
+      </ol>
+      <div class="flow-nav">
+        <button type="button" class="flow-arrow" id="flow-prev" aria-label="Previous step"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="flow-dots" id="flow-dots">
+          <button type="button" aria-label="Step 1"><i></i></button>
+          <button type="button" aria-label="Step 2"><i></i></button>
+          <button type="button" aria-label="Step 3"><i></i></button>
+          <button type="button" aria-label="Step 4"><i></i></button>
+        </div>
+        <button type="button" class="flow-arrow" id="flow-next" aria-label="Next step"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="flow-note">These are the app's own screens, shown with sample names.</p>
+    </div>
+  </section>
+
+  <section id="caregivers" style="padding-top:0;scroll-margin-top:20px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag"><i></i>For caregivers</p>
+        <h2>Work the hours around your job</h2>
+        <p class="lead">You already have a job. ShiftKind is for the hours around it.</p>
+      </div>
+      <div class="bento">
+        <div class="bento-col">
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h3>Work when you are free</h3><p>Mark your free days and nights once, and the kinds of work you would take. Homes can find you and offer you a shift.</p></div>
+          </div>
+          <div class="card">
+            <span class="icon gold"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16.5 7.5c-.6-1.4-2.3-2.2-4.5-2.2-2.6 0-4.3 1.2-4.3 3.1 0 4.4 9 2.1 9 6.7 0 2-1.9 3.3-4.7 3.3-2.4 0-4.2-.9-4.8-2.5"/></svg></span>
+            <div><h3>See the pay before you apply</h3><p>Every shift shows its total, such as "You would earn $280.00".</p></div>
+          </div>
+        </div>
+        <div class="card tall">
+          <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg></span>
+          <div>
+            <h3>Free to join, and it stays free</h3>
+            <p>Create a profile, add your credentials and pick up shifts at no cost. The home pays you directly.</p>
+            <div class="hero-actions"><a class="btn gold" href="/?join">Create a free account</a><a class="btn ghost" href="/shifts/">See open shifts</a></div>
+          </div>
+        </div>
+        <div class="bento-col">
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><h3>Keep your credentials in one place</h3><p>HCA or CNA, TB test, CPR, food worker card and more, with a reminder before anything expires.</p></div>
+          </div>
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/></svg></span>
+            <div><h3>Build a record that follows you</h3><p>Recommendations come from homes you have worked for, and you choose which ones appear on your profile.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" role="img" aria-label="Kinds of work on ShiftKind: day shift, night shift, live-in, live-out, reliever and on-call">
+    <div class="band-row" aria-hidden="true"><div><span>Day shift</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span class="fill">Night shift</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span>Live-in</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span class="fill">Live-out</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span>Reliever</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span class="fill">On-call</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg></div><div><span>Day shift</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span class="fill">Night shift</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span>Live-in</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span class="fill">Live-out</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span>Reliever</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg><span class="fill">On-call</span><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z" fill="#f2b25c"/></svg></div></div>
+  </div>
+
+  <div class="homes-outer">
+    <div class="homes" id="homes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="tag"><i></i>For adult family homes</p>
+          <h2>Cover the shift without phoning around</h2>
+          <p class="lead">Built for small homes, where one missing caregiver changes the whole week.</p>
+        </div>
+        <div class="home-grid">
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg></span>
+            <div><h3>Post once, for many days</h3><p>Add several days and several shift requests in one go, and say how many caregivers you need.</p></div>
+          </div>
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+            <div><h3>Search who is free</h3><p>Pick the dates and shifts you need covered and see who can take them.</p></div>
+          </div>
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <div><h3>Know who is coming</h3><p>See which credentials each caregiver holds and which ones we have checked.</p></div>
+          </div>
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-3.5"/></svg></span>
+            <div><h3>Filter by type of work</h3><p>Day, night, live-in, live-out, reliever or on-call. See the caregivers who take the work you need.</p></div>
+          </div>
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></svg></span>
+            <div><h3>Hire for permanent jobs</h3><p>Post a live-in or live-out job and hear from caregivers who want that kind of work.</p></div>
+          </div>
+          <div class="card">
+            <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>
+            <div><h3>Keep track</h3><p>A report of who worked which shift, with hours and estimated pay, to print or download.</p></div>
+          </div>
+        </div>
+        <div class="homes-foot">
+          <a class="btn gold" href="/?join">Start 14 days free</a>
+          <p>Post shifts and search for caregivers from the first day.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -263,41 +715,22 @@ footer p { max-width: 46em; }
   <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>From an open shift to a covered one</h2>
-        <p class="lead">A home that is short for Saturday night should not have to phone around. Here is how a shift gets filled.</p>
+        <p class="tag"><i></i>Trust</p>
+        <h2>Why homes and caregivers can rely on it</h2>
       </div>
-      <ol class="steps">
-        <li><h3>A home posts the shift</h3><p>Date, hours, pay per hour or per shift, and the credentials the caregiver needs.</p></li>
-        <li><h3>Caregivers who are free see it</h3><p>Each caregiver marks the days and nights they can work. Shifts that fit are labelled for them.</p></li>
-        <li><h3>They apply, or the home offers</h3><p>The home sees each person's credentials and recommendations, accepts someone, and both sides can message.</p></li>
-        <li><h3>Ask for a recommendation</h3><p>After the shift, either side can ask the other for a few written sentences, and chooses whether to show them.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap duo">
-      <div class="panel light" id="caregivers">
-        <h2>For caregivers</h2>
-        <p>You already have a job. ShiftKind is for the hours around it.</p>
-        <ul class="ticks">
-          <li><strong>Work when you are free</strong>Mark your free days and nights once. Homes can find you and offer you a shift.</li>
-          <li><strong>See the pay before you apply</strong>Every shift shows its total, such as "You would earn $280.00".</li>
-          <li><strong>Keep your credentials in one place</strong>HCA or CNA, TB test, CPR, food worker card and more, with a reminder before anything expires.</li>
-          <li><strong>Build a record that follows you</strong>Recommendations come from homes you have worked for, and you choose which ones appear on your profile.</li>
-        </ul>
-        <div class="hero-actions"><a class="btn" href="/?join">Create a free account</a><a class="btn ghost" href="/shifts/">See open shifts</a></div>
-      </div>
-      <div class="panel dark" id="homes">
-        <h2>For adult family homes</h2>
-        <p>Built for small homes, where one missing caregiver changes the whole week.</p>
-        <ul class="ticks">
-          <li><strong>Post once, for many days</strong>Add several days and several shift requests in one go, and say how many caregivers you need.</li>
-          <li><strong>Search who is free</strong>Pick the dates and shifts you need covered and see who can take them.</li>
-          <li><strong>Know who is coming</strong>See which credentials each caregiver holds and which ones we have checked.</li>
-          <li><strong>Keep track</strong>A report of who worked which shift, with hours and estimated pay, to print or download.</li>
-        </ul>
-        <a class="btn on-dark" href="/?join">Start 14 days free</a>
+      <div class="trust">
+        <div class="card">
+          <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><h3>Credentials are checked by a person</h3><p>A "Verified" label means someone at ShiftKind looked at the document. Homes still run the state background check themselves.</p></div>
+        </div>
+        <div class="card">
+          <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/></svg></span>
+          <div><h3>Recommendations are asked for</h3><p>Only a home and a caregiver who have worked together can recommend each other, and only when asked. No star scores.</p></div>
+        </div>
+        <div class="card">
+          <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <div><h3>Your details stay yours</h3><p>Homes see a caregiver's first name and surname initial. Phone numbers and email are shared only when you choose to share them.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -318,9 +751,9 @@ footer p { max-width: 46em; }
           </div>
           <ul class="legend">
             <li><i style="background:#f2b25c"></i><span><b>5 hours</b> orientation and safety</span></li>
-            <li><i style="background:#8fb4e0"></i><span><b>38 hours</b> fundamentals of caregiving</span></li>
-            <li><i style="background:#f3d27a"></i><span><b>16 hours</b> hands-on skills practice</span></li>
-            <li><i style="background:#b9c8f2"></i><span><b>16 hours</b> population-specific training</span></li>
+            <li><i style="background:#2f6fb5"></i><span><b>38 hours</b> fundamentals of caregiving</span></li>
+            <li><i style="background:#1d3a6e"></i><span><b>16 hours</b> hands-on skills practice</span></li>
+            <li><i style="background:#9db8dc"></i><span><b>16 hours</b> population-specific training</span></li>
           </ul>
           <p class="fine">Hours as set out by the Washington State Department of Social and Health Services. Our course is not open yet and is subject to state approval.</p>
         </div>
@@ -328,91 +761,237 @@ footer p { max-width: 46em; }
     </div>
   </div>
 
-  <section id="app" style="scroll-margin-top:70px">
+  <section>
     <div class="wrap">
       <div class="section-head">
-        <h2>The app</h2>
-        <p class="lead">It opens from a link on any phone or computer. There is nothing to download.</p>
+        <p class="tag"><i></i>Cost</p>
+        <h2>What it costs</h2>
       </div>
-      <div class="shots">
-        <div class="shot">
-          <img src="/welcome/app-shifts.jpg" width="585" height="1170" loading="lazy" alt="Browse open shifts screen with filters for day and night">
-          <h3>Browse open shifts</h3>
-          <p>Filter by day or night, search by town, and sort by the soonest or the best paid.</p>
-        </div>
-        <div class="shot">
-          <img src="/welcome/app-free-time.jpg" width="585" height="1170" loading="lazy" alt="Weekly grid where a caregiver marks days and nights as free">
-          <h3>Mark your free time</h3>
-          <p>Tap the days and nights you can work. Homes search by these.</p>
-        </div>
-        <div class="shot">
-          <img src="/welcome/app-credentials.jpg" width="585" height="1170" loading="lazy" alt="Credentials screen showing verified documents and expiry dates">
-          <h3>Credentials, checked</h3>
-          <p>Upload each document once. See what is verified and what expires soon.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Why homes and caregivers can rely on it</h2>
-      </div>
-      <div class="trust">
-        <div>
-          <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <h3>Credentials are checked by a person</h3>
-          <p>A "Verified" label means someone at ShiftKind looked at the document. Homes still run the state background check themselves.</p>
-        </div>
-        <div>
-          <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/></svg></span>
-          <h3>Recommendations are asked for</h3>
-          <p>Only a home and a caregiver who have worked together can recommend each other, and only when asked. No star scores.</p>
-        </div>
-        <div>
-          <span class="icon"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-          <h3>Your details stay yours</h3>
-          <p>Homes see a caregiver's first name and surname initial. Phone numbers and email are shared only when you choose to share them.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
       <div class="price">
-        <div>
+        <div class="plan">
+          <p class="who">Caregivers</p>
+          <p class="amount">$0</p>
           <h3>Caregivers never pay</h3>
           <p>Create a profile, add your credentials and pick up shifts at no cost.</p>
+          <span class="spacer"></span>
+          <a class="btn" href="/?join">Create a free account</a>
         </div>
-        <div>
-          <h3>Homes start with 14 days free</h3>
+        <div class="plan for-homes">
+          <p class="who">Adult family homes</p>
+          <p class="amount">14 days free</p>
+          <h3>Homes start with a free pilot</h3>
           <p>Post shifts and search for caregivers during the pilot. <span data-prices>After that, a monthly package keeps your home active.</span></p>
+          <span class="spacer"></span>
+          <a class="btn" href="/?join">Start 14 days free</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap close">
+  <section id="questions" style="padding-top:0;scroll-margin-top:20px">
+    <div class="wrap faq">
+      <div class="section-head">
+        <p class="tag"><i></i>Questions</p>
+        <h2>Common questions</h2>
+        <p class="lead">Something else on your mind? Write to <a href="mailto:support@getshiftkind.com">support@getshiftkind.com</a>.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Is ShiftKind free for caregivers?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Yes. Creating a profile, adding your credentials and picking up shifts costs nothing.</p>
+        </details>
+        <details>
+          <summary>Who pays the caregiver?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>The home does. ShiftKind is a job board: homes hire and pay caregivers directly.</p>
+        </details>
+        <details>
+          <summary>What does "Verified" mean on a credential?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>It means someone at ShiftKind looked at the document. Homes still run the state background check themselves.</p>
+        </details>
+        <details>
+          <summary>Do I need to download an app?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>No. ShiftKind opens from a link on any phone or computer. There is nothing to download.</p>
+        </details>
+        <details>
+          <summary>Where does ShiftKind work?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>In Washington State, for licensed caregivers and adult family homes.</p>
+        </details>
+        <details>
+          <summary>Can a home hire for a permanent job?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <p>Yes. A home can post a live-in or live-out job, and caregivers who want that kind of work can apply.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap close-outer">
+    <div class="close">
       <h2>Ready when your next shift is</h2>
+      <p class="lead">Free for caregivers. Homes start with 14 days free.</p>
       <div class="hero-actions">
-        <a class="btn" href="/?join">Find shifts</a>
+        <a class="btn gold" href="/?join">Find shifts</a>
         <a class="btn ghost" href="/?join">Fill a shift</a>
       </div>
     </div>
-  </section>
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong>ShiftKind</strong>, Washington State. ShiftKind is a job board: homes hire and pay caregivers directly.</p>
-    <p>Email: <a href="mailto:support@getshiftkind.com">support@getshiftkind.com</a></p>
-    <p>Tel: <a href="tel:+13475676442">+1 (347) 567-6442</a></p>
-    <p><a href="/shifts/">Open shifts</a> &nbsp; <a href="/privacy/">Privacy policy</a> &nbsp; <a href="/terms/">Terms of use</a></p>
+    <div class="foot">
+      <div class="about">
+        <a class="brand" href="#top">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="#1d3a6e"/><path d="M12 18s-3.6-2.2-3.6-5a2 2 0 0 1 3.6-1.3A2 2 0 0 1 15.6 13c0 2.8-3.6 5-3.6 5z" fill="#f2b25c"/></svg>
+          ShiftKind
+        </a>
+        <p><strong>ShiftKind</strong>, Washington State. ShiftKind is a job board: homes hire and pay caregivers directly.</p>
+      </div>
+      <div>
+        <h3>ShiftKind</h3>
+        <ul>
+          <li><a href="/shifts/">Open shifts</a></li>
+          <li><a href="#caregivers">For caregivers</a></li>
+          <li><a href="#homes">For homes</a></li>
+          <li><a href="#training">Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul>
+          <li><a href="/?join">Create an account</a></li>
+          <li><a href="/?signin">Sign in</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+          <li><a href="/terms/">Terms of use</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li>Email: <a href="mailto:support@getshiftkind.com">support@getshiftkind.com</a></li>
+          <li>Tel: <a href="tel:+13475676442">+1 (347) 567-6442</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-end">ShiftKind, Washington State.</p>
   </div>
 </footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (root.classList.contains('app-mode')) return;
+    var mo = root.classList.contains('mo');
+    var $ = function (q, el) { return (el || document).querySelector(q); };
+    var $$ = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
+    var clamp = function (n) { return n < 0 ? 0 : n > 1 ? 1 : n; };
+
+    // The small-screen menu closes after a link is chosen.
+    var menu = $('.menu');
+    if (menu) menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.removeAttribute('open'); });
+
+    // Steps you swipe through: the middle card is full size, the others shrink.
+    var track = $('#flow'), cards = $$('.flow-card', track), dots = $$('#flow-dots button');
+    var prev = $('#flow-prev'), next = $('#flow-next'), active = 0;
+    function layout() {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bestGap = 1e9;
+      cards.forEach(function (card, n) {
+        var gap = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
+        card.style.setProperty('--d', clamp(gap / (card.offsetWidth * 1.05)).toFixed(3));
+        if (gap < bestGap) { bestGap = gap; best = n; }
+      });
+      active = best;
+      dots.forEach(function (dot, n) { if (n === best) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
+      prev.disabled = best === 0; next.disabled = best === cards.length - 1;
+    }
+    function go(n) {
+      n = Math.max(0, Math.min(cards.length - 1, n));
+      var card = cards[n];
+      track.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2, behavior: mo ? 'smooth' : 'auto' });
+    }
+    var waiting = false;
+    track.addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(function () { waiting = false; layout(); }); } }, { passive: true });
+    prev.addEventListener('click', function () { go(active - 1); });
+    next.addEventListener('click', function () { go(active + 1); });
+    dots.forEach(function (dot, n) { dot.addEventListener('click', function () { go(n); }); });
+    cards.forEach(function (card, n) { card.addEventListener('click', function () { if (!moved && n !== active) go(n); }); });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); } });
+    // Dragging with a mouse works like a swipe.
+    var startX = 0, startLeft = 0, down = false, moved = false;
+    track.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft; });
+    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - startX; if (Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = startLeft - dx; });
+    window.addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { track.classList.remove('drag'); layout(); go(active); setTimeout(function () { moved = false; }, 50); } });
+    window.addEventListener('resize', layout);
+    layout();
+
+    if (!mo) return;
+
+    // Outline buttons fill from where the pointer comes in.
+    $$('.btn.ghost').forEach(function (btn) {
+      btn.addEventListener('pointerenter', function (e) { var box = btn.getBoundingClientRect(); btn.style.setProperty('--bx', (e.clientX - box.left) + 'px'); btn.style.setProperty('--by', (e.clientY - box.top) + 'px'); });
+    });
+
+    // The sentence that lights up word by word.
+    var say = $('#say'), words = [];
+    if (say) {
+      var label = say.textContent;
+      say.innerHTML = label.split(' ').map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
+      words = $$('span', say);
+    }
+
+    // Things that swipe in when they are scrolled to.
+    function mark(list, kind, step) { list.forEach(function (el, n) { el.setAttribute('data-rv', typeof kind === 'function' ? kind(n) : kind); el.style.setProperty('--i', step ? n % step : 0); }); }
+    $$('.section-head').forEach(function (head) { mark($$(':scope > *', head), 'up', 9); });
+    mark($$('.bento .card'), 'wipe', 5);
+    mark($$('.home-grid .card'), 'wipe', 3);
+    mark($$('.trust .card'), 'wipe', 3);
+    mark($$('.plan'), function (n) { return n ? 'right' : 'left'; });
+    mark($$('.faq-list details'), 'up', 9);
+    mark($$('.facts li'), 'up', 9);
+    mark($$('.homes-foot'), 'up');
+    mark($$('.close'), 'circle');
+    mark($$('.close > *'), 'up', 9);
+    mark($$('.training > .wrap > div'), function (n) { return n ? 'right' : 'left'; });
+    var counted = false;
+    var seen = new IntersectionObserver(function (items) {
+      items.forEach(function (item) {
+        if (!item.isIntersecting) return;
+        var el = item.target; seen.unobserve(el);
+        // A clipped element never counts as "in view", so its group is watched instead.
+        if (el.hasAttribute('data-group')) { $$('[data-rv]', el).forEach(show); return; }
+        show(el);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    function show(el) {
+        el.classList.add('in');
+        if (el.classList.contains('training') && !counted) { counted = true; countUp($('.big', el), 75); }
+        // Once shown, hand the element back so hover effects are not delayed.
+        if (el.hasAttribute('data-rv') && el.getAttribute('data-rv') !== 'circle') setTimeout(function () { el.removeAttribute('data-rv'); el.classList.remove('in'); }, 2200);
+    }
+    $$('.bento, .home-grid, .trust, .close-outer').forEach(function (el) { el.setAttribute('data-group', ''); seen.observe(el); });
+    $$('[data-rv="up"], [data-rv="left"], [data-rv="right"], .training').forEach(function (el) { seen.observe(el); });
+
+    function countUp(el, to) {
+      var start = null;
+      function tick(now) { if (start === null) start = now; var t = clamp((now - start) / 1600), eased = 1 - Math.pow(1 - t, 4); el.textContent = Math.round(to * eased); if (t < 1) requestAnimationFrame(tick); }
+      el.textContent = '0'; requestAnimationFrame(tick);
+    }
+
+    // Motion tied to how far the page is scrolled.
+    var phone = $('.phone'), homes = $('.homes'), busy = false;
+    function onScroll() {
+      busy = false;
+      var vh = window.innerHeight;
+      if (phone) phone.style.setProperty('--s', clamp(window.scrollY / 520).toFixed(3));
+      if (say) {
+        var box = say.getBoundingClientRect(), lit = clamp((vh * 0.88 - box.top) / (vh * 0.5 + box.height)) * (words.length + 1);
+        words.forEach(function (w, n) { w.style.opacity = (0.14 + 0.86 * clamp(lit - n)).toFixed(2); });
+      }
+      if (homes) homes.style.setProperty('--g', clamp((vh - homes.getBoundingClientRect().top) / (vh * 0.75)).toFixed(3));
+    }
+    window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  })();
+</script>
 </div>
 <div id="root"></div>
 <script type="module" src="/src/main.tsx"></script>
