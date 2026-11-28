@@ -65,7 +65,7 @@ export default {
     const cache = (caches as unknown as { default: Cache }).default;
     const key = new Request(url.toString(), { method: 'GET' });
     const hit = await cache.match(key);
-    if (hit) return hit;
+    if (hit) return forBrowser(hit);
 
     let response: Response;
     try {
@@ -76,9 +76,20 @@ export default {
     }
     response.headers.set('Cache-Control', 'public, max-age=300');
     ctx.waitUntil(cache.put(key, response.clone()));
-    return response;
+    return forBrowser(response);
   },
 };
+
+/**
+ * The 5 minutes above are for Cloudflare's own copy. A visitor's browser must
+ * ask again on every visit, or it keeps showing an old page for hours after a
+ * new one is published.
+ */
+function forBrowser(response: Response): Response {
+  const out = new Response(response.body, response);
+  out.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  return out;
+}
 
 async function render(route: 'home' | 'shifts' | 'llms' | 'sitemap', request: Request, url: URL, env: Env): Promise<Response> {
   if (route === 'shifts') return shiftsPage(await openShifts(env));
