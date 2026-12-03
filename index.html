@@ -381,20 +381,15 @@ html.mo .phone { transform: translateY(calc((1 - var(--s, 0)) * 54px)); will-cha
 .flow-dots [aria-current="true"] i { width: 34px; background: var(--navy); }
 .flow-note { margin-top: 14px; text-align: center; font-size: 15px; color: var(--muted); }
 
-/* Two ribbons of the kinds of work cross the page and lead into the homes panel. */
-.band { position: relative; height: clamp(190px, 24vw, 330px); margin: -30px 0 34px; overflow: hidden; contain: paint; }
-.ribbon { position: absolute; left: -6vw; width: 112vw; top: 50%; padding: clamp(10px, 1.3vw, 18px) 0; box-shadow: 0 18px 40px -22px rgba(20, 33, 61, 0.55); }
-.ribbon.one { background: var(--navy); color: #fff; transform: translateY(-50%) rotate(-3.2deg); z-index: 1; }
-.ribbon.two { background: var(--gold); color: var(--ink); transform: translateY(-50%) rotate(2.6deg); }
-.ribbon-track { display: flex; align-items: center; width: max-content; white-space: nowrap; will-change: transform; }
-.ribbon span { font: 800 clamp(26px, 3.7vw, 54px)/1.1 var(--display); letter-spacing: -0.03em; padding: 0 clamp(16px, 2.2vw, 34px); }
-.ribbon svg { flex-shrink: 0; width: clamp(18px, 2.2vw, 30px); height: clamp(18px, 2.2vw, 30px); fill: var(--gold); }
-.ribbon.two svg { fill: var(--navy); }
-/* They swipe in from opposite sides the first time they are reached. */
-html.mo .ribbon { transition: transform 1.2s var(--ease), opacity 0.5s linear; }
-html.mo .band:not(.in) .ribbon.one { transform: translate(104%, -50%) rotate(-3.2deg); opacity: 0; }
-html.mo .band:not(.in) .ribbon.two { transform: translate(-104%, -50%) rotate(2.6deg); opacity: 0; }
-html.mo .band.in .ribbon.two { transition-delay: 0.14s; }
+/* The kinds of work pop up one after another as pills and lead into the homes panel. */
+.band { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(12px, 1.6vw, 22px) clamp(10px, 1.4vw, 18px); list-style: none; max-width: 1080px; margin: 10px auto 56px; padding: 14px 20px; }
+.pill { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.5em 0.85em 0.5em 0.7em; border-radius: 999px; font: 800 clamp(22px, 3.3vw, 46px)/1 var(--display); letter-spacing: -0.03em; white-space: nowrap; background: var(--navy); color: #fff; box-shadow: 0 16px 30px -18px rgba(20, 33, 61, 0.6); transform: rotate(var(--r, 0deg)); }
+.pill:nth-child(even) { background: var(--gold); color: var(--ink); }
+.pill svg { flex-shrink: 0; width: 0.72em; height: 0.72em; fill: var(--gold); }
+.pill:nth-child(even) svg { fill: var(--navy); }
+/* Each one springs up from below, a beat after the one before it. */
+html.mo .pill { transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s linear; transition-delay: calc(var(--i, 0) * 85ms); }
+html.mo .band:not(.in) .pill { opacity: 0; transform: translateY(46px) scale(0.3) rotate(calc(var(--r, 0deg) * -4)); }
 
 /* The homes panel grows to the full width of the page as it arrives. */
 .homes { border-radius: 0; clip-path: inset(0 calc((1 - var(--g, 1)) * 7vw) round calc((1 - var(--g, 1)) * 60px)); }
@@ -430,11 +425,7 @@ html.mo .training.in .h-b { transition-delay: 0.15s; } html.mo .training.in .h-c
 @media (max-width: 960px) {
   .say { padding: 76px 0 20px; }
   .how-sec { padding-top: 44px; }
-  .band { margin: -10px 0 26px; height: 210px; }
-  .ribbon.one { transform: translateY(-50%) rotate(-6deg); }
-  .ribbon.two { transform: translateY(-50%) rotate(5deg); }
-  html.mo .band:not(.in) .ribbon.one { transform: translate(104%, -50%) rotate(-6deg); }
-  html.mo .band:not(.in) .ribbon.two { transform: translate(-104%, -50%) rotate(5deg); }
+  .band { margin: 6px auto 40px; }
   .flow-track { gap: 16px; }
   .flow-card .frame { padding: 22px 22px 0; }
   html.mo .phone { transform: translateY(calc((1 - var(--s, 0)) * 30px)); }
@@ -675,10 +666,14 @@ html.mo .training.in .h-b { transition-delay: 0.15s; } html.mo .training.in .h-c
     </div>
   </section>
 
-  <div class="band" role="img" aria-label="Kinds of work on ShiftKind: day shift, night shift, live-in, live-out, reliever and on-call">
-    <div class="ribbon one" aria-hidden="true"><div class="ribbon-track" data-dir="-1"><span>Day shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Night shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-in</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-out</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Reliever</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>On-call</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Day shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Night shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-in</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-out</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Reliever</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>On-call</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Day shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Night shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-in</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-out</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Reliever</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>On-call</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg></div></div>
-    <div class="ribbon two" aria-hidden="true"><div class="ribbon-track" data-dir="1"><span>Live-out</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Reliever</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>On-call</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Day shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Night shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-in</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-out</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Reliever</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>On-call</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Day shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Night shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-in</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-out</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Reliever</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>On-call</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Day shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Night shift</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg><span>Live-in</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg></div></div>
-  </div>
+  <ul class="band" aria-label="Kinds of work on ShiftKind">
+    <li class="pill" style="--i:0;--r:-3deg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg>Day shift</li>
+    <li class="pill" style="--i:1;--r:2deg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg>Night shift</li>
+    <li class="pill" style="--i:2;--r:-1.5deg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg>Live-in</li>
+    <li class="pill" style="--i:3;--r:2.5deg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg>Live-out</li>
+    <li class="pill" style="--i:4;--r:-2deg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg>Reliever</li>
+    <li class="pill" style="--i:5;--r:1.5deg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.6A4 4 0 0 1 12 8a4 4 0 0 1 7 2.4c0 5.3-7 9.6-7 9.6z"/></svg>On-call</li>
+  </ul>
 
   <div class="homes-outer">
     <div class="homes" id="homes">
@@ -985,29 +980,6 @@ html.mo .training.in .h-b { transition-delay: 0.15s; } html.mo .training.in .h-c
       el.textContent = '0'; requestAnimationFrame(tick);
     }
 
-    // The two ribbons drift on their own and move faster, either way, with the scroll.
-    var tracks = $$('.ribbon-track').map(function (el) { return { el: el, dir: Number(el.getAttribute('data-dir')), set: 0 }; });
-    var band = $('.band'), bandOn = false, drift = 0, lastY = window.scrollY, lastT = 0;
-    function measure() { tracks.forEach(function (t) { t.set = t.el.scrollWidth / 3; }); }
-    function ribbons(now) {
-      if (!bandOn) return;
-      var dt = lastT ? Math.min(60, now - lastT) : 16; lastT = now;
-      var y = window.scrollY; drift += dt * 0.045 + (y - lastY) * 0.55; lastY = y;
-      tracks.forEach(function (t) {
-        if (!t.set) return;
-        var x = ((drift * (t.dir < 0 ? 1 : 0.8)) % t.set + t.set) % t.set;
-        t.el.style.transform = 'translate3d(' + (t.dir < 0 ? -x : x - t.set).toFixed(1) + 'px,0,0)';
-      });
-      requestAnimationFrame(ribbons);
-    }
-    if (band) {
-      measure(); window.addEventListener('resize', measure); window.addEventListener('load', measure);
-      new IntersectionObserver(function (items) {
-        var on = items[0].isIntersecting;
-        if (on && !bandOn) { bandOn = true; lastT = 0; lastY = window.scrollY; measure(); requestAnimationFrame(ribbons); }
-        bandOn = on;
-      }, { rootMargin: '120px 0px' }).observe(band);
-    }
 
     // Motion tied to how far the page is scrolled.
     var phone = $('.phone'), homes = $('.homes'), busy = false;
